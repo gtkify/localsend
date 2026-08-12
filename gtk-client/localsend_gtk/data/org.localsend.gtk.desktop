@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=LocalSend
+GenericName=File Sharing
+Comment=Share files and messages with nearby devices over the local network
+Comment[hu]=Fájlok és üzenetek megosztása a helyi hálózaton lévő eszközökkel
+Exec=localsend-gtk
+Icon=org.localsend.gtk
+Terminal=false
+Categories=Network;FileTransfer;GTK;
+Keywords=localsend;share;transfer;airdrop;send;
+StartupNotify=true
+StartupWMClass=org.localsend.gtk

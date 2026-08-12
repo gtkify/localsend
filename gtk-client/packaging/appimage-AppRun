@@ -1,0 +1,28 @@
+#!/bin/sh
+# AppImage entry point.
+#
+# This AppImage bundles the localsend-gtk *Python source* only. GTK4,
+# libadwaita and PyGObject are large native stacks tied to the host's
+# graphics/display libraries; bundling them reliably (as opposed to a
+# fragile partial copy) is impractical for a from-scratch build, so this
+# AppImage relies on the host already having them installed -- exactly like
+# any other PyGObject app (e.g. via `apt install python3-gi gir1.2-gtk-4.0
+# gir1.2-adw-1 python3-cryptography`). This keeps the AppImage honest about
+# what it does and doesn't bundle, rather than silently failing at runtime.
+set -e
+
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "localsend-gtk: python3 not found on this system." >&2
+    exit 1
+fi
+
+if ! python3 -c "import gi; gi.require_version('Gtk', '4.0'); gi.require_version('Adw', '1')" >/dev/null 2>&1; then
+    echo "localsend-gtk: missing dependency. Install with:" >&2
+    echo "  sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 python3-cryptography" >&2
+    exit 1
+fi
+
+export PYTHONPATH="${HERE}/usr/share/localsend-gtk${PYTHONPATH:+:${PYTHONPATH}}"
+exec python3 -m localsend_gtk "$@"
